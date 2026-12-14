@@ -11,6 +11,10 @@ import IconButton from '@mui/material/IconButton';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import Dialog from '@mui/material/Dialog';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogContent from '@mui/material/DialogContent';
+import DialogActions from '@mui/material/DialogActions';
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import theme from './theme';
@@ -75,6 +79,7 @@ function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<SectionId>('about');
+  const [privacyOpen, setPrivacyOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -346,19 +351,105 @@ function App() {
 
             </Box>
             <Divider sx={{ my: 4, borderColor: 'rgba(255,255,255,0.14)' }} />
+            {/* Policy Tag */}
+            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mb: 3 }}>
+              <Link
+                component="button"
+                onClick={() => setPrivacyOpen(true)}
+                underline="always"
+                sx={{ color: '#FFFFFF', fontSize: { xs: '1rem', md: '1.1rem' }, fontWeight: 700, letterSpacing: '0.02em', '&:hover': { color: '#E2EDF2' } }}
+              >
+                Data Privacy Policy
+              </Link>
+            </Box>
+
             <Box sx={{ width: '100%', textAlign: 'center', mb: 3 }}>
               <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.45)' }}>
                 © 2021 Swaja Robotics Pvt. Ltd. All rights reserved.
               </Typography>
             </Box>
             <Box sx={{ mb: 3, width: '100%', px: { xs: 2, md: 4 }, textAlign: 'center' }}>
-              <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.82rem', lineHeight: 1.5 }}>
+              <Typography variant="body2" sx={{ color: 'rgba(255,255,255,0.95)', fontSize: { xs: '0.82rem', md: '0.88rem' }, lineHeight: 1.6 }}>
                 Swaja Robotics is committed to maintaining a workplace environment free of sexual harassment and we believe that our employees are entitled to work in an environment free from any conduct which can be considered harassment, coercive or disruptive. Swaja Robotics’s policy against sexual harassment at the workplace is made pursuant to the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (the “Act”) and the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Rules, 2013 (the “Rules”). For any POSH-related complaints or concerns, please write to <Link href="mailto:posh@swaja.com" underline="hover" sx={{ color: 'secondary.main', fontWeight: 600 }}>posh@swaja.com</Link>
               </Typography>
             </Box>
             <Divider sx={{ mt: 3, mb: 2, borderColor: 'rgba(255,255,255,0.14)' }} />
           </Container>
         </Box>
+
+        {/* Data Privacy Policy Dialog */}
+        <Dialog
+          open={privacyOpen}
+          onClose={() => setPrivacyOpen(false)}
+          maxWidth="md"
+          fullWidth
+          PaperProps={{
+            sx: { borderRadius: 4, p: { xs: 2, md: 4 } }
+          }}
+        >
+          <DialogTitle sx={{ fontWeight: 800, fontSize: '1.75rem', color: '#000000', pb: 1 }}>
+            Data Privacy Policy
+          </DialogTitle>
+          <DialogContent dividers sx={{ borderColor: 'divider' }}>
+            <Stack spacing={3} sx={{ color: 'text.primary', py: 1 }}>
+              <Typography variant="body2" color="text.secondary">
+                Last updated: October 2023 | Swaja Robotics Pvt. Ltd.
+              </Typography>
+
+              <Typography variant="body1" sx={{ lineHeight: 1.8 }}>
+                Swaja Robotics Pvt. Ltd. ("Swaja", "we", "our", or "us") is committed to protecting the privacy and security of your personal data. This Data Privacy Policy outlines how we collect, use, disclose, and safeguard your information when you visit our website or interact with our robotics and automation solutions.
+              </Typography>
+
+              <Typography variant="h6" sx={{ fontWeight: 700, color: '#2696C2', mt: 2 }}>
+                1. Information We Collect
+              </Typography>
+              <Typography variant="body1" sx={{ lineHeight: 1.8 }}>
+                We may collect information that you provide directly to us when you fill out contact forms, apply for career openings, or communicate with us via email. This includes your name, email address, phone number, location, professional resume/background, and any other details you choose to share. We also automatically collect technical data such as IP addresses, browser type, operating system, and website analytics.
+              </Typography>
+
+              <Typography variant="h6" sx={{ fontWeight: 700, color: '#2696C2', mt: 2 }}>
+                2. How We Use Your Information
+              </Typography>
+              <Typography variant="body1" sx={{ lineHeight: 1.8 }}>
+                The information we collect is used to:
+                <br />• Respond to your inquiries, service requests, and project consultations.
+                <br />• Evaluate job applications and manage recruitment processes.
+                <br />• Improve our website performance, user experience, and engineering solutions.
+                <br />• Comply with legal obligations and enforce our company policies.
+              </Typography>
+
+              <Typography variant="h6" sx={{ fontWeight: 700, color: '#2696C2', mt: 2 }}>
+                3. Data Security & Protection
+              </Typography>
+              <Typography variant="body1" sx={{ lineHeight: 1.8 }}>
+                We implement appropriate administrative, technical, and physical security measures designed to protect your personal data against accidental or unlawful destruction, loss, alteration, unauthorized disclosure, or access.
+              </Typography>
+
+              <Typography variant="h6" sx={{ fontWeight: 700, color: '#2696C2', mt: 2 }}>
+                4. Your Rights
+              </Typography>
+              <Typography variant="body1" sx={{ lineHeight: 1.8 }}>
+                You have the right to access, correct, or request the deletion of your personal data held by us. To exercise these rights or for any privacy-related inquiries, please contact our data privacy team.
+              </Typography>
+
+              <Typography variant="h6" sx={{ fontWeight: 700, color: '#2696C2', mt: 2 }}>
+                5. Contact Us
+              </Typography>
+              <Typography variant="body1" sx={{ lineHeight: 1.8 }}>
+                If you have any questions or concerns regarding this Data Privacy Policy or our data practices, please reach out to us at <Link href="mailto:Info@swaja.com" sx={{ fontWeight: 600, color: '#2563eb' }}>Info@swaja.com</Link> or visit our registered offices in Meerut, Bangalore, or Hyderabad.
+              </Typography>
+            </Stack>
+          </DialogContent>
+          <DialogActions sx={{ pt: 3 }}>
+            <Button
+              onClick={() => setPrivacyOpen(false)}
+              variant="contained"
+              sx={{ bgcolor: 'primary.main', px: 4, py: 1.2, borderRadius: 2, fontWeight: 700 }}
+            >
+              Close
+            </Button>
+          </DialogActions>
+        </Dialog>
       </Box>
     </ThemeProvider>
   );
