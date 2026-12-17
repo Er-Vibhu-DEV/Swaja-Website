@@ -47,22 +47,22 @@ const careerOpenings = [
     skills: 'Proficiency in modern application frameworks, UI/UX principles, and API integrations.'
   },
   {
-    title: 'Embedded Engineer',
-    location: 'Meerut',
+    title: 'Embedded Systems Engineer',
+    location: 'Meerut, Uttar Pradesh',
     responsibilities: [
-      'Develop firmware and embedded software for advanced robotic systems and custom controllers.',
-      'Interface sensors, actuators, and communication protocols (UART, SPI, I2C, CAN).'
+      'Design, develop and optimize embedded firmware for microcontrollers such as ARM Cortex-M, STM32, nRF52 and ESP32.',
+      'Develop peripheral drivers, implement communication protocols, and perform hardware integration, debugging and system validation.'
     ],
-    skills: 'Strong C/C++ programming, debugging skills, and hands-on microcontrollers experience.'
+    skills: 'Strong proficiency in C/C++ programming, embedded systems fundamentals, RTOS and communication protocols. Hands-on experience with microcontrollers, hardware debugging tools and strong analytical and problem-solving skills.'
   },
   {
     title: 'Electronics Engineer',
-    location: 'Meerut',
+    location: 'Meerut, Uttar Pradesh',
     responsibilities: [
-      'Design and test schematic PCBs, circuit boards, power electronics, and control systems.',
-      'Perform hardware testing, circuit simulation, and validation for automated hardware.'
+      'Design and develop electronic circuits, including component selection, schematic design, PCB layout and hardware prototyping.',
+      'Perform hardware testing, debugging and validation, and optimize designs for reliability, performance, cost and manufacturability.'
     ],
-    skills: 'Experience with PCB design tools (Altium, KiCad) and hardware testing equipment.'
+    skills: 'Strong understanding of analog and digital electronics, power supply design, PCB design and communication interfaces. Hands-on experience with PCB design tools, oscilloscopes, logic analyzers and electronic circuit troubleshooting.'
   },
   {
     title: 'Mechanical Engineer',
@@ -426,10 +426,10 @@ function App() {
               </Typography>
 
               <Typography variant="h6" sx={{ fontWeight: 700, color: '#2696C2', mt: 2 }}>
-                4. Your Rights
+                4. Your Rights & Data Deletion
               </Typography>
               <Typography variant="body1" sx={{ lineHeight: 1.8 }}>
-                You have the right to access, correct, or request the deletion of your personal data held by us. To exercise these rights or for any privacy-related inquiries, please contact our data privacy team.
+                You have the right to access, correct, or request the deletion of your personal data and account information held by us. To submit a data deletion request or exercise your privacy rights, please email us at <Link href="mailto:Info@swaja.com" sx={{ fontWeight: 600, color: '#2563eb' }}>Info@swaja.com</Link>, and we will process your request promptly.
               </Typography>
 
               <Typography variant="h6" sx={{ fontWeight: 700, color: '#2696C2', mt: 2 }}>
